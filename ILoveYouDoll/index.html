@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>I Love You Doll ❤️</title>
+
+<!-- WhatsApp / social preview -->
+<meta property="og:title" content="I Love You Doll ❤️">
+<meta property="og:description" content="A little surprise from your Aaloo Chinchu 💖">
+<meta property="og:image" content="https://i.imgur.com/8pQbYqZ.png">
+<meta property="og:type" content="website">
+
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at center, #ff9aa2, #ff758c);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Poppins","Segoe UI",sans-serif;
+    overflow: hidden;
+    position: relative;
+    touch-action: manipulation;
+  }
+
+  .message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 90%;
+    max-width: 500px;
+    transform: translate(-50%, -50%);
+    color: white;
+    text-align: center;
+    font-size: 1em;
+    opacity: 0;
+    line-height: 1.6em;
+    text-shadow: 0 0 10px rgba(255,255,255,0.7);
+    transition: opacity 2s ease;
+    z-index: 5;
+    padding: 10px;
+  }
+
+  .message.visible { opacity: 1; }
+
+  .sparkle {
+    animation: sparkle 2s infinite alternate;
+  }
+
+  @keyframes sparkle {
+    0% { text-shadow: 0 0 10px #fff, 0 0 20px #ff4f81; }
+    50% { text-shadow: 0 0 20px #fff, 0 0 40px #ff85a1; }
+    100% { text-shadow: 0 0 10px #fff, 0 0 20px #ff4f81; }
+  }
+
+  .heart {
+    position: absolute;
+    bottom: -50px;
+    color: #ff1744;
+    font-size: 20px;
+    animation: floatUp 6s linear forwards;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-120vh) scale(1.6); opacity: 0; }
+  }
+
+  .tap-message {
+    position: absolute;
+    bottom: 20px;
+    color: #fff;
+    font-size: 0.9em;
+    text-align: center;
+    width: 100%;
+    opacity: 0.9;
+    animation: blink 1.5s infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 0.2; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Background music -->
+<audio id="bgMusic" preload="auto" playsinline loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="message" id="loveMessage">
+  <h2 class="sparkle">I Love You Doll ❤️</h2>
+  <p>
+    Mujhe Pta Hai Maine Subah Se Nai Baat Kri Hai 😔<br>
+    Please Aap Mujhe Maaf Krdein 💖<br>
+    Aage Se Aisa Nai Hoyega!! Aur Mai Aage Se Aisa Hone Bhi Nai Dunga 💪❤️<br><br>
+    Maine Abhi Kuch Din Phle Aapse Ache Se Bhi Baat Nai Ki Thi 😢<br>
+    Uske Liye Bhi Sorry 💌 Vo Bhi Ab Aage Se Kbhi Bhi Nai Hoyega 🌹<br><br>
+    I Love You Moteram ❤️<br>
+    Ye Mere Jeevan Ka Pehla Webpage Hai 💻<br>
+    To Agr Koi Glti Hogyi Ho To Apna Hi <b>Aaloo Chinchu🤧</b> Smjh Ke Maafi Dedena 🙏<br><br>
+    I Love You Dher Saaarraaaaaaa ❤️❤️❤️❤️❤️❤️
+  </p>
+</div>
+
+<div class="tap-message" id="tapMsg">🎵 Tap anywhere to start the music</div>
+
+<script>
+const message = document.getElementById("loveMessage");
+const bgMusic = document.getElementById("bgMusic");
+const tapMsg = document.getElementById("tapMsg");
+
+function createHeart() {
+  const smallHeart = document.createElement("div");
+  smallHeart.classList.add("heart");
+  smallHeart.textContent = ["❤️","💖","💗","💓","💞"][Math.floor(Math.random()*5)];
+  smallHeart.style.left = Math.random() * 100 + "vw";
+  smallHeart.style.fontSize = 20 + Math.random()*25 + "px";
+  document.body.appendChild(smallHeart);
+  setTimeout(()=> smallHeart.remove(), 6000);
+}
+
+setTimeout(()=> message.classList.add("visible"), 1000);
+setInterval(createHeart, 300);
+
+function startMusic() {
+  tapMsg.style.display = "none";
+  bgMusic.currentTime = 93; // Start from 1:33
+  bgMusic.volume = 0.4; // Softer background
+  bgMusic.play().catch(err => console.log(err));
+  document.body.removeEventListener('click', startMusic);
+  document.body.removeEventListener('touchstart', startMusic);
+}
+
+document.body.addEventListener('click', startMusic, { once: true });
+document.body.addEventListener('touchstart', startMusic, { once: true });
+</script>
+
+</body>
+</html>
